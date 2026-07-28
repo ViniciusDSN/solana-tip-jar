@@ -13,7 +13,9 @@ export function DonationList({
 }) {
   if (donations.length === 0) {
     return (
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">{emptyLabel}</p>
+      <p className="rounded-2xl border border-dashed border-black/15 p-4 text-sm text-zinc-500 dark:border-white/15 dark:text-zinc-400">
+        {emptyLabel}
+      </p>
     );
   }
 
@@ -22,15 +24,17 @@ export function DonationList({
       {donations.map((donation) => (
         <li
           key={donation.signature}
-          className="rounded-lg border border-black/10 bg-white p-3 text-sm dark:border-white/10 dark:bg-zinc-950"
+          className="rounded-2xl border border-black/10 bg-white p-4 text-sm shadow-sm dark:border-white/10 dark:bg-zinc-950"
         >
           <div className="flex items-center justify-between">
-            <span className="font-medium">{donation.amountSol} SOL</span>
+            <span className="font-medium text-[#9945FF] dark:text-[#c9a3ff]">
+              {donation.amountSol} SOL
+            </span>
             <a
               href={`https://explorer.solana.com/tx/${donation.signature}?cluster=devnet`}
               target="_blank"
               rel="noreferrer"
-              className="text-xs text-zinc-500 underline hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+              className="font-mono text-xs text-zinc-500 underline hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
             >
               {shortWallet(donation.donorWallet)}
             </a>

@@ -114,7 +114,7 @@ export function DonateForm({
           step="0.01"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className="rounded-lg border border-black/15 bg-white px-3 py-2 dark:border-white/15 dark:bg-zinc-900"
+          className="rounded-lg border border-black/15 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#9945FF]/40 dark:border-white/15 dark:bg-zinc-900"
           disabled={busy}
         />
       </label>
@@ -126,7 +126,7 @@ export function DonateForm({
           maxLength={280}
           rows={3}
           placeholder={`Valeu pela palestra, ${recipientName}!`}
-          className="rounded-lg border border-black/15 bg-white px-3 py-2 dark:border-white/15 dark:bg-zinc-900"
+          className="rounded-lg border border-black/15 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#9945FF]/40 dark:border-white/15 dark:bg-zinc-900"
           disabled={busy}
         />
       </label>
@@ -134,7 +134,7 @@ export function DonateForm({
       <button
         type="submit"
         disabled={busy}
-        className="rounded-full bg-foreground px-5 py-2 font-medium text-background transition-colors hover:bg-[#383838] disabled:opacity-50 dark:hover:bg-[#ccc]"
+        className="rounded-full bg-linear-to-r from-[#9945FF] to-[#14F195] px-5 py-2.5 font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         {status.state === "sending" && "Enviando..."}
         {status.state === "confirming" && "Confirmando na devnet..."}
@@ -145,7 +145,7 @@ export function DonateForm({
       </button>
 
       {status.state === "success" && (
-        <p className="text-sm text-green-600 dark:text-green-400">
+        <p className="rounded-lg bg-green-500/10 p-3 text-sm text-green-700 dark:text-green-400">
           Tip enviado!{" "}
           <a
             className="underline"
@@ -158,7 +158,9 @@ export function DonateForm({
         </p>
       )}
       {status.state === "error" && (
-        <p className="text-sm text-red-600 dark:text-red-400">{status.error}</p>
+        <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-400">
+          {status.error}
+        </p>
       )}
     </form>
   );

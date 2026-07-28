@@ -11,7 +11,18 @@ export async function GET(request: Request) {
   }
 
   const donations = await getDonationsForDonor(wallet);
-  return NextResponse.json({ donations });
+  const withRecipient = await Promise.all(
+    donations.map(async (donation) => {
+      const recipient = await getRecipient(donation.recipientId);
+      return {
+        ...donation,
+        recipientName: recipient?.name ?? donation.recipientId,
+        recipientRole: recipient?.role ?? "",
+      };
+    })
+  );
+
+  return NextResponse.json({ donations: withRecipient });
 }
 
 type DonationPayload = {
@@ -30,7 +41,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Campos faltando." }, { status: 400 });
   }
 
-  const recipient = getRecipient(recipientId);
+  const recipient = await getRecipient(recipientId);
   if (!recipient) {
     return NextResponse.json({ error: "Criador nao encontrado." }, { status: 404 });
   }
